@@ -170,7 +170,7 @@ html,body{height:100%;overflow:hidden;background:#A9CBEB}
 </div>
 </section>
 
-<footer style="position: relative; z-index: 7; background: #0E1533; color: #ffffff; padding: 36px clamp(20px, 3.9cqi, 56px); font-size: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 64px">
+<footer style="position: relative; z-index: 7; background: rgba(14, 21, 51, .992); color: #ffffff; padding: 36px clamp(20px, 3.9cqi, 56px); font-size: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 64px">
 <p style="margin: 0; line-height: 1.8">Macor Imobiliare<br>Strada Poiana Narciselor 8, București<br>contact@imobiliarem.ro</p>
 <nav style="flex: 0 1 580px; display: flex; flex-wrap: wrap; gap: 0 28px; align-content: flex-start">
 <a href="https://www.imobiliarem.ro/despre-noi/" style="color: #ffffff; padding: 8px 0; text-underline-offset: 4px">Despre noi</a>
@@ -234,6 +234,7 @@ class Component extends DCLogic {
         c.firstElementChild.style.opacity = Math.max(0, Math.min(1, o));
       });
       const tail = chapters[6].offsetTop + chapters[6].offsetHeight - vh;
+      $('[data-scene]').style.transform = y > tail ? 'translateY(' + (tail - y) + 'px)' : 'none';
       head.style.opacity = Math.max(0, 1 - Math.max(0, y - tail) / (vh * 0.12)); head.style.visibility = y - tail > vh * 0.12 ? 'hidden' : 'visible';
       if (this.scene) this.scene.set(p);
       const near = Math.round(p);
