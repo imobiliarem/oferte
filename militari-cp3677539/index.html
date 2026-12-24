@@ -110,12 +110,23 @@ header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;
  .cadru .plan,.cadru .cine{padding-inline:0}
  .cadru .sir img{height:calc(100vh - 78px)}
 }
+.tot b{display:none}
+@media(max-height:340px){
+ .cadru .foto,.cadru .plan small,.cadru .ochi,.cadru .con{display:none}
+ .cadru .tur{position:relative;height:100vh;min-height:0}
+ .cadru .tur .in{display:block;padding:0}
+ .cadru .plan{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100vh;padding:8px 0 0}
+ .cadru .plan svg{flex:1;min-height:0;width:calc(100% - 24px)}
+ .cadru .plan .tot{width:100%;justify-content:center;min-height:44px;margin-top:8px;background:var(--auriu2);color:var(--navy);font-size:16px;text-decoration:none}
+ .cadru .tot::after{content:"";position:absolute;inset:0}
+ .cadru .tot b{display:inline;font-weight:600}.cadru .tot span{display:none}
+}
 </style>
 <section class="tur" aria-label="Plan interactiv"><div class="in">
   <div class="plan">
     <svg id="plan" viewBox="-.25 -.4 12.35 6.25" role="group" aria-label="Planul apartamentului"></svg>
     <small>Punctele arată aproximativ de unde a fost făcută fiecare poză. Plan orientativ, desenat după schița cadastrală.</small>
-    <a class="tot" href="https://oferte.imobiliarem.ro/militari-cp3677539/" target="_blank" rel="noopener">Deschide pe tot ecranul</a>
+    <a class="tot" href="https://oferte.imobiliarem.ro/militari-cp3677539/" target="_blank" rel="noopener"><span>Deschide pe tot ecranul</span><b>Vezi planul și pozele</b></a>
   </div>
   <div class="foto">
     <div class="cine"><h2 id="nume" aria-live="polite">Living <span>20,8 mp</span></h2><output id="nr">1 din 15</output></div>
