@@ -30,6 +30,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--auriu);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// În anunțul de pe imobiliarem.ro pagina apare într-un cadru: arătăm doar planul și pozele, potrivite în înălțimea lui.
+if(self!==top)document.documentElement.classList.add('cadru')
+</script>
 </head>
 <body>
 <style>
@@ -87,11 +91,31 @@ header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;
  .plan{padding-inline:12px}.plan small{display:none}.plan .mp{display:none}
  .plan text{font-size:.5px}.cine{padding-inline:16px}.sir img{max-height:none}
 }
+.tot{display:none}
+.cadru body{background:var(--navy)}
+.cadru header,.cadru .cap,.cadru .date,.cadru footer{display:none}
+.cadru .tur{min-height:100vh;display:grid;align-items:center}
+.cadru .tur .in{width:100%;padding-block:14px}
+.cadru .sir img{aspect-ratio:auto;max-height:none;height:calc(100vh - 78px)}
+.cadru .tot{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--auriu2)}
+@media(max-width:820px){
+ .cadru .tur{align-items:start}
+ .cadru .tur .in{padding-block:10px 0;gap:8px}
+ .cadru .sir img{height:max(260px,calc(100vh - 51vw - 104px))}
+ .cadru .plan .tot{min-height:36px;font-size:14px}
+}
+@media(min-width:600px) and (max-width:820px){
+ .cadru .tur{align-items:center}
+ .cadru .tur .in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;padding:12px}
+ .cadru .plan,.cadru .cine{padding-inline:0}
+ .cadru .sir img{height:calc(100vh - 78px)}
+}
 </style>
 <section class="tur" aria-label="Plan interactiv"><div class="in">
   <div class="plan">
     <svg id="plan" viewBox="-.25 -.4 12.35 6.25" role="group" aria-label="Planul apartamentului"></svg>
     <small>Punctele arată aproximativ de unde a fost făcută fiecare poză. Plan orientativ, desenat după schița cadastrală.</small>
+    <a class="tot" href="https://oferte.imobiliarem.ro/militari-cp3677539/" target="_blank" rel="noopener">Deschide pe tot ecranul</a>
   </div>
   <div class="foto">
     <div class="cine"><h2 id="nume" aria-live="polite">Living <span>20,8 mp</span></h2><output id="nr">1 din 15</output></div>
