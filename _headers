@@ -4,4 +4,4 @@
   X-Content-Type-Options: nosniff
 
 /site/*
-  X-Robots-Tag: all
+  ! X-Robots-Tag

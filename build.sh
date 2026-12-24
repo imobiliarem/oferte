@@ -9,6 +9,5 @@ for f in *; do
     *) cp -R "$f" dist/ ;;
   esac
 done
-rm -rf dist/c/cristi-bostanescu-axdn3vg4gp
 cp _headers dist/ 
 [ -f _redirects ] && cp _redirects dist/ || true
